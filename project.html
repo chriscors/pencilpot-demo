@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom project · Pencilpot</title><link rel="stylesheet" href="styles.css">
+<script src="config.js"></script><script src="data.js"></script><script src="common.js"></script>
+</head><body>
+<header id="site-header"></header>
+<main>
+<div class="wrap project" id="project"></div>
+<script>
+  const id = location.pathname.split('/').pop()
+  const p = Pencilpot.byId(id) || Pencilpot.projects[0]
+  document.title = p.title + ' · Pencilpot'
+  document.getElementById('project').innerHTML = `
+    <div>
+      <div class="pic" style="background:${p.color}">${p.emoji}</div>
+      <h1>${p.title}</h1>
+      <p class="card-meta">${p.teacher} · ${p.school} · ${p.city} · Grades ${p.grade} · ${p.subject}</p>
+      <div class="long">
+        <p>My students show up every day ready to learn, and most of them come from families who can't cover extras. This project gets us the materials we've been making do without.</p>
+        <p>With these supplies, every student gets hands-on time instead of waiting their turn. I'll send photos and a thank-you note from the class once everything arrives.</p>
+        <h3>What your gift buys</h3>
+        <p>Every dollar goes to the items listed by ${p.teacher}. Pencilpot buys and ships them, so the classroom gets exactly what was asked for.</p>
+      </div>
+    </div>
+    <aside><div class="give-box">
+      <div class="bar"><div style="width:${Pencilpot.pct(p)}%"></div></div>
+      <p><strong>${Pencilpot.money(p.raised)}</strong> raised of ${Pencilpot.money(p.goal)}</p>
+      <form id="give-form">
+        <div class="amounts">
+          ${[10, 25, 50, 100, 250, 500].map((a, i) => `<label><input type="radio" name="amount" value="${a}" ${i === 1 ? 'checked' : ''}><span>$${a}</span></label>`).join('')}
+        </div>
+        <button class="btn btn-big btn-give" id="give-button" type="submit" style="width:100%">Give to this classroom</button>
+      </form>
+      <p class="card-meta" style="margin-top:12px">Gifts are tax-deductible. Pencilpot is fictional, so nothing is charged.</p>
+    </div></aside>`
+  document.getElementById('give-form').onsubmit = (e) => {
+    e.preventDefault()
+    const amount = Number(new FormData(e.target).get('amount'))
+    posthog.capture('give_clicked', { project_id: p.id, project_subject: p.subject, amount })
+    const cart = Pencilpot.cart(); cart.push({ id: p.id, amount }); Pencilpot.setCart(cart)
+    location.href = '/cart'
+  }
+</script>
+</main>
+<footer id="site-footer"></footer>
+</body></html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pencilpot · Fund a classroom</title><link rel="stylesheet" href="styles.css">
+<script src="config.js"></script><script src="data.js"></script><script src="common.js"></script>
+</head><body>
+<header id="site-header"></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1 id="hero-title" class="hero-title loading">Fund a classroom today</h1>
+  <p id="hero-sub">Teachers post what their students need. You pick a project, give what you can, and we ship the supplies straight to the classroom.</p>
+  <div class="ctas">
+    <a class="btn btn-big" id="hero-cta" href="/search">Find a classroom</a>
+    <a class="btn btn-ghost btn-big" id="hero-teacher-cta" href="/teachers">I'm a teacher</a>
+  </div>
+</div></section>
+<div class="wrap stats">
+  <div class="stat"><b>48,210</b>classrooms funded this year</div>
+  <div class="stat"><b>$5</b>is all it takes to start</div>
+  <div class="stat"><b>100%</b>of your gift reaches the classroom</div>
+</div>
+<section><div class="wrap">
+  <h2>Classrooms close to their goal</h2>
+  <div class="grid" id="featured"></div>
+  <p style="margin-top:20px"><a class="btn btn-ghost" id="see-all" href="/search">See all classrooms</a></p>
+</div></section>
+<section><div class="wrap">
+  <div class="banner"><div><h3>#GivingTuesday matches are live</h3><p>Every gift to a classroom project is matched today, up to $50.</p></div>
+  <a class="btn btn-big" id="gt-banner-cta" href="/givingtuesday">Double your gift</a></div>
+</div></section>
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <div class="how">
+    <div><h3>1. Teachers ask</h3><p>A teacher posts a project for the supplies their class needs.</p></div>
+    <div><h3>2. You give</h3><p>Pick a classroom that speaks to you and give any amount.</p></div>
+    <div><h3>3. We deliver</h3><p>We buy the supplies and ship them. The teacher sends you photos.</p></div>
+  </div>
+</div></section>
+<script>
+  document.getElementById('featured').innerHTML = Pencilpot.projects
+    .slice().sort((a, b) => (b.raised / b.goal) - (a.raised / a.goal)).slice(0, 6).map(Pencilpot.card).join('')
+  // Homepage hero copy experiment
+  const COPY = {
+    control: ['Fund a classroom today', 'Find a classroom'],
+    test: ['Every $5 puts supplies in a student’s hands', 'Give $5 to a classroom'],
+  }
+  function applyHero(v) {
+    const c = COPY[v] || COPY.control
+    const t = document.getElementById('hero-title')
+    t.textContent = c[0]; t.classList.remove('loading')
+    document.getElementById('hero-cta').textContent = c[1]
+  }
+  posthog.onFeatureFlags(function () { applyHero(posthog.getFeatureFlag('homepage-hero-test')) })
+  setTimeout(function () { document.getElementById('hero-title').classList.remove('loading') }, 1200)
+</script>
+</main>
+<footer id="site-footer"></footer>
+</body></html>

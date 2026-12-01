@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#GivingTuesday · Pencilpot</title><link rel="stylesheet" href="styles.css">
+<script src="config.js"></script><script src="data.js"></script><script src="common.js"></script>
+</head><body>
+<header id="site-header"></header>
+<main>
+<section class="hero" style="background:linear-gradient(135deg,#1d2433,#3d4a66);color:#fff"><div class="wrap">
+  <h1>#GivingTuesday: every gift is matched</h1>
+  <p style="color:#dfe3ea">Today only, a group of partners matches every gift to a classroom project, up to $50 per donor.</p>
+  <div class="ctas"><a class="btn btn-big" id="gt-cta" href="/search">Find a classroom to double</a></div>
+</div></section>
+<section><div class="wrap"><h2>Matched classrooms</h2><div class="grid" id="gt-grid"></div></div></section>
+<script>document.getElementById('gt-grid').innerHTML = Pencilpot.projects.slice(0, 9).map(Pencilpot.card).join('')</script>
+</main>
+<footer id="site-footer"></footer>
+</body></html>

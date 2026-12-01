@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a classroom · Pencilpot</title><link rel="stylesheet" href="styles.css">
+<script src="config.js"></script><script src="data.js"></script><script src="common.js"></script>
+</head><body>
+<header id="site-header"></header>
+<main>
+<section><div class="wrap">
+  <h2>Find a classroom</h2>
+  <form class="search-bar" id="search-form"><input id="q" placeholder="Try 'robotics', 'books' or a city"><button class="btn" type="submit">Search</button></form>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="results"></div>
+</div></section>
+<script>
+  const subjects = ['All', ...new Set(Pencilpot.projects.map(p => p.subject))]
+  let subject = 'All'
+  const params = new URLSearchParams(location.search)
+  document.getElementById('q').value = params.get('q') || ''
+  function render() {
+    const q = document.getElementById('q').value.trim().toLowerCase()
+    const list = Pencilpot.projects.filter(p => (subject === 'All' || p.subject === subject) &&
+      (!q || (p.title + ' ' + p.city + ' ' + p.subject + ' ' + p.school).toLowerCase().includes(q)))
+    document.getElementById('results').innerHTML = list.length ? list.map(Pencilpot.card).join('') : '<p>No classrooms match that yet.</p>'
+    document.getElementById('filters').innerHTML = subjects.map(s => `<button class="chip ${s === subject ? 'on' : ''}" data-subject="${s}">${s}</button>`).join('')
+    document.querySelectorAll('.chip').forEach(b => b.onclick = () => { subject = b.dataset.subject; render() })
+    return list.length
+  }
+  render()
+  document.getElementById('search-form').onsubmit = (e) => {
+    e.preventDefault()
+    const n = render()
+    posthog.capture('search_performed', { query: document.getElementById('q').value, subject, results: n })
+  }
+</script>
+</main>
+<footer id="site-footer"></footer>
+</body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your cart · Pencilpot</title><link rel="stylesheet" href="styles.css">
+<script src="config.js"></script><script src="data.js"></script><script src="common.js"></script>
+</head><body>
+<header id="site-header"></header>
+<main>
+<section><div class="wrap" style="max-width:720px">
+  <h2>Your cart</h2>
+  <div id="rows"></div>
+  <div id="checkout"></div>
+</div></section>
+<script>
+  const cart = Pencilpot.cart()
+  const total = cart.reduce((s, c) => s + c.amount, 0)
+  document.getElementById('rows').innerHTML = cart.length ? cart.map(c => {
+    const p = Pencilpot.byId(c.id); return `<div class="cart-row"><span>${p ? p.title : 'Classroom'}</span><strong>${Pencilpot.money(c.amount)}</strong></div>` }).join('')
+    : '<p>Your cart is empty. <a href="/search">Find a classroom</a>.</p>'
+  if (cart.length) {
+    document.getElementById('checkout').innerHTML = `<p>Total <strong>${Pencilpot.money(total)}</strong></p>
+      <button class="btn btn-big" id="complete-donation">Complete donation</button>`
+    document.getElementById('complete-donation').onclick = () => {
+      posthog.capture('donation_completed', { amount: total, cart_size: cart.length, project_ids: cart.map(c => c.id) })
+      localStorage.setItem('pp_last_total', total); Pencilpot.setCart([]); location.href = '/thanks'
+    }
+  }
+</script>
+</main>
+<footer id="site-footer"></footer>
+</body></html>

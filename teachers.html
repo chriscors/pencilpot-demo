@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For teachers · Pencilpot</title><link rel="stylesheet" href="styles.css">
+<script src="config.js"></script><script src="data.js"></script><script src="common.js"></script>
+</head><body>
+<header id="site-header"></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>Get your classroom what it needs</h1>
+  <p>Post a project in about 20 minutes. We handle the shopping and shipping.</p>
+  <div class="ctas"><button class="btn btn-big" id="create-project">Create a project</button></div>
+</div></section>
+<section><div class="wrap how">
+  <div><h3>Post a request</h3><p>Pick items from our vendors and tell donors why they matter.</p></div>
+  <div><h3>Share it</h3><p>Families and your community fund it, often within weeks.</p></div>
+  <div><h3>Get supplies</h3><p>Everything ships to your school. You send a thank-you.</p></div>
+</div></section>
+<script>
+  document.getElementById('create-project').onclick = () => {
+    if (!Pencilpot.user()) Pencilpot.signIn('teacher')
+    posthog.capture('teacher_project_started')
+    document.getElementById('create-project').textContent = 'Draft started ✓'
+  }
+</script>
+</main>
+<footer id="site-footer"></footer>
+</body></html>
